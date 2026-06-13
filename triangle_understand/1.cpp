@@ -65,6 +65,8 @@ class triangle{
         // initializing the glfw
         void glfw_init() ;
 
+        static void key_callback(GLFWwindow*,int,int,int,int);
+
         // initializing vulkan
         void vulkan_init() ;
 
@@ -159,6 +161,18 @@ void triangle::glfw_init() {
     // creates a window handle by internally caling platform specific libraries
     window = glfwCreateWindow(800,800,"vulkan",nullptr,nullptr);
     if(!window) std::cerr<<("window creation failed")<<std::endl;
+
+    glfwShowWindow(window);
+    glfwFocusWindow(window);
+
+    glfwSetKeyCallback(window,key_callback);
+}
+
+void triangle::key_callback(GLFWwindow* window,int key,int scancode, int action,int mods){
+
+    if (key == GLFW_KEY_ENTER && action == GLFW_PRESS){
+        std::cout<<"key pressed enter"<<std::endl;
+    }
 }
 
 void triangle::vulkan_init(){
